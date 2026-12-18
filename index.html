@@ -1,74 +1,57 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://bootswatch.com/4/lux/bootstrap.min.css"
-    />
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A retro snake game in a classic phone, built with p5.js." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Snake Game by Lucas Pinheiro</title>
   </head>
 
   <body>
-    <div class="wrapper">
-      <div class="container">
-        <div class="nokia">
-          <h2>Nokia</h2>
-        </div>
-        <div id="sketch-holder"></div>
-        <div class="teclado">
-          <div class="grupo-btn">
-            <button class="btn btn-secondary">1<small>o_o</small></button>
-            <button onclick="moveUp()" id="btn-cima" class="btn btn-secondary">
-              2<small>abc</small>
-            </button>
-            <button class="btn btn-secondary">3<small>def</small></button>
-          </div>
-          <div class="grupo-btn">
-            <button
-              onclick="moveLeft()"
-              id="btn-esquerda"
-              class="btn btn-secondary"
-            >
-              4<small>ghi</small>
-            </button>
-            <button class="btn btn-secondary">5<small>jkl</small></button>
-            <button
-              onclick="moveRight()"
-              id="btn-direita"
-              class="btn btn-secondary"
-            >
-              6<small>mno</small>
-            </button>
-          </div>
-          <div class="grupo-btn">
-            <button class="btn btn-secondary">7<small>pqrs</small></button>
-            <button
-              onclick="moveDown()"
-              id="btn-baixo"
-              class="btn btn-secondary"
-            >
-              8<small>tuv</small>
-            </button>
-            <button class="btn btn-secondary">9<small>wxyz</small></button>
-          </div>
-        </div>
-      </div>
-      <div class="tips">
-        <p>Press <b>"SPACE"</b> to pause the game.</p>
-        <p>Press <b>"R"</b> to restart.</p>
-        <p>use <b>"WASD"</b> to move.</p>
-        <p>Beat the game if you can and <b>have fun.</b></p>
-      </div>
-    </div>
+    <main class="layout">
+      <section class="phone" aria-label="Snake game">
+        <header class="phone-top">
+          <h1>Nokia</h1>
+        </header>
 
-    <script src="./p5/p5.min.js"></script>
-    <script src="./p5/p5.dom.min.js"></script>
-    <script src="./p5/p5.sound.min.js"></script>
-    <script src="sketch.js"></script>
-    <script src="snake.js"></script>
+        <div id="screen" class="screen"></div>
+
+        <div id="keypad" class="keypad">
+          <button type="button" data-key="1" tabindex="-1">1<small>o_o</small></button>
+          <button type="button" data-key="2" data-action="up" aria-label="Up">
+            2<small>abc</small>
+          </button>
+          <button type="button" data-key="3" tabindex="-1">3<small>def</small></button>
+          <button type="button" data-key="4" data-action="left" aria-label="Left">
+            4<small>ghi</small>
+          </button>
+          <button type="button" data-key="5" data-action="pause" aria-label="Pause / play again">
+            5<small>jkl</small>
+          </button>
+          <button type="button" data-key="6" data-action="right" aria-label="Right">
+            6<small>mno</small>
+          </button>
+          <button type="button" data-key="7" tabindex="-1">7<small>pqrs</small></button>
+          <button type="button" data-key="8" data-action="down" aria-label="Down">
+            8<small>tuv</small>
+          </button>
+          <button type="button" data-key="9" tabindex="-1">9<small>wxyz</small></button>
+        </div>
+      </section>
+
+      <aside class="tips">
+        <p>
+          Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, the arrow keys, or
+          <b>2 4 6 8</b>.
+        </p>
+        <p><kbd>Space</kbd> or <b>5</b> pauses.</p>
+        <p><kbd>R</kbd> restarts.</p>
+        <p>Eat before you fade away.</p>
+        <p>High score: <b id="high-score">0</b></p>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

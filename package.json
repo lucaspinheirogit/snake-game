@@ -1,0 +1,23 @@
+{
+  "name": "snake-game",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A retro snake game inside a classic phone, built with p5.js.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "p5": "^2.4.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

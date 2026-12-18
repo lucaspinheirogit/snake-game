@@ -1,0 +1,163 @@
+:root {
+  --body: #3f4052;
+  --body-dark: #2d2d3a;
+  --key: #e9ecef;
+  --key-text: #222;
+  --key-sub: #777;
+  --accent: rgb(82, 17, 17);
+  --page: #f2f2f2;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: #111;
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ---- Phone ---- */
+
+.phone {
+  width: min(640px, 100%);
+  background: var(--body);
+  border-radius: 10rem 10rem 5rem 5rem;
+  border-bottom: 12px solid var(--body-dark);
+  box-shadow: 0 2px 1px 1px #000;
+  overflow: hidden;
+}
+
+.phone-top {
+  padding: 3rem 2rem 1rem;
+  text-align: center;
+}
+
+.phone-top h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.screen {
+  margin: 0 clamp(8px, 3vw, 20px);
+  border: clamp(8px, 3vw, 20px) solid var(--body);
+  box-shadow: 0 3px 1px 1px #000;
+  line-height: 0;
+}
+
+/* p5 sets a fixed pixel size inline; let the canvas scale with the phone. */
+.screen canvas {
+  width: 100% !important;
+  height: auto !important;
+  image-rendering: pixelated;
+}
+
+/* ---- Keypad ---- */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+  padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem) clamp(2rem, 6vw, 3rem);
+}
+
+.keypad button {
+  font: inherit;
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
+  font-weight: 600;
+  color: var(--key-text);
+  background: var(--key);
+  border: 0;
+  border-radius: 3rem;
+  padding: 0.6em 0;
+  box-shadow: 0 0 20px 2px #000;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    box-shadow 80ms,
+    color 80ms,
+    transform 80ms;
+}
+
+.keypad button:not([data-action]) {
+  cursor: default;
+}
+
+.keypad button:nth-child(3n + 1) {
+  border-radius: 0.5rem 3rem 0.5rem 3rem;
+}
+
+.keypad button:nth-child(3n) {
+  border-radius: 3rem 0.5rem 3rem 0.5rem;
+}
+
+.keypad small {
+  font-size: 50%;
+  font-weight: 400;
+  color: var(--key-sub);
+  margin-left: 2px;
+}
+
+.keypad button.pressed,
+.keypad button[data-action]:active {
+  color: var(--accent);
+  box-shadow: 0 0 20px 2px var(--accent);
+  transform: translateY(1px);
+}
+
+.keypad button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---- Tips ---- */
+
+.tips {
+  max-width: 22rem;
+  font-size: 1.1rem;
+}
+
+.tips p {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ccc;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 1px;
+  padding: 0 0.35em;
+  font:
+    0.85em ui-monospace,
+    monospace;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
