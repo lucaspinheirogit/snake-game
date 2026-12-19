@@ -35,8 +35,9 @@ Review of the original version (commit `4341115`) and what the rewrite did about
 - **UX**: pause, game-over and win overlays; persistent high score; favicon.
 - **Markup**: `lang="en"` (was `pt-br` with English content), semantic `main`/`section`/`aside`,
   `aria-label`s on the keypad, decorative keys removed from the tab order.
-- **Deployment**: removed `now.json` (ZEIT Now v1 alias config; `now.sh` no longer exists). The
-  build output is a static site with relative paths that can go on any static host.
+- **Deployment**: removed `now.json` (ZEIT Now v1 alias config; `now.sh` no longer exists).
+  The game is now published to GitHub Pages by a GitHub Actions workflow that also runs the tests
+  and build on every pull request.
 
 ## Not changed on purpose
 

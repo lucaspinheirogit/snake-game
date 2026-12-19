@@ -66,6 +66,40 @@ Creates the game, binds input, mounts the sketch and keeps the high score in `lo
 (key `snake-game:high-score`). In dev mode the game state is available as `window.__game` for
 poking at it from the console, e.g. `__game.life = 1`.
 
+## Testing
+
+- **Unit tests** (`npm test`) cover the rules in `game.js` and the action mapping in `input.js`:
+  movement, wrap-around, turn buffering, eating, self-collision, the tail rule, starvation, winning,
+  food placement, pause and restart.
+- **In the browser**, `npm run dev` exposes the live state as `window.__game`, which makes it easy to
+  set up a situation instead of playing into it, e.g.:
+
+  ```js
+  __game.food = { x: __game.snake[0].x + 2, y: __game.snake[0].y } // food right ahead
+  __game.life = 5 // about to starve
+  ```
+
+  The hook is stripped from production builds (`import.meta.env.DEV`).
+
+## Deployment
+
+`.github/workflows/deploy.yml` has two jobs:
+
+1. **build**: `npm ci`, `npm test`, `npm run build` on Node 24. Runs on pull requests, pushes to
+   `master` and manual runs. Outside pull requests it uploads `dist/` as the Pages artifact.
+2. **deploy**: publishes that artifact with `actions/deploy-pages`. Runs only for `master`.
+
+The repository's Pages source is set to **GitHub Actions** (Settings → Pages). Because Vite uses
+`base: './'`, the same build works at `https://lucaspinheirogit.github.io/snake-game/` and at the
+root of any other host.
+
+## Updating the screenshot
+
+`docs/screenshot.png` is a 1080 px wide capture of the page with the dev server running. To make a
+new one, open `npm run dev` in a 1080 px wide window, set a mid-game state from the console (stop
+the loop by setting `__game.status = 'frozen'`, which is drawn without an overlay), and capture the
+`.layout` element down to the bottom of the phone.
+
 ## Known quirks
 
 - On page load p5 2.x tries to fetch a translation file for its friendly-error messages

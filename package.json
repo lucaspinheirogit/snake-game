@@ -3,6 +3,11 @@
   "version": "2.0.0",
   "private": true,
   "description": "A retro snake game inside a classic phone, built with p5.js.",
+  "homepage": "https://lucaspinheirogit.github.io/snake-game/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucaspinheirogit/snake-game.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
