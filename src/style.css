@@ -1,20 +1,23 @@
-:root {
-  --body: #3f4052;
-  --body-dark: #2d2d3a;
-  --key: #e9ecef;
-  --key-text: #222;
-  --key-sub: #777;
-  --accent: rgb(82, 17, 17);
-  --page: #f2f2f2;
+/* ==========================================================================
+   Page: a late-90s personal homepage
+   ========================================================================== */
 
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  color: #111;
-  background: var(--page);
+:root {
+  --desktop: #008080;
+  --win-face: #c0c0c0;
+  --win-light: #ffffff;
+  --win-shadow: #808080;
+  --win-dark: #000000;
+  --title-from: #000080;
+  --title-to: #1084d0;
+
+  font-family: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+  font-size: 14px;
+  color: #000;
+  background-color: var(--desktop);
+  /* Subtle dither, like a tiled wallpaper. */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 4px 4px;
 }
 
 *,
@@ -25,139 +28,587 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+a {
+  color: #ffff00;
+}
+
+a:visited {
+  color: #ff80ff;
+}
+
+/* ---- Scrolling ticker ---- */
+
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #000;
+  border-bottom: 2px solid #ffff00;
+  color: #39ff14;
+  font:
+    bold 14px 'Courier New',
+    Courier,
+    monospace;
+}
+
+.ticker p {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 0 4px 100%;
+  animation: ticker 28s linear infinite;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---- WordArt title ---- */
+
+.masthead {
+  text-align: center;
+  padding: 1.25rem 1rem 0.25rem;
+}
+
+.wordart {
+  margin: 0;
+  font:
+    italic 900 clamp(2.75rem, 9vw, 4.5rem) / 1 Impact,
+    'Arial Black',
+    sans-serif;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fff200 0%, #ff9d00 45%, #ff2d00 55%, #a10000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(1px 1px 0 #000);
+  transform: perspective(400px) rotateX(12deg) skewX(-6deg);
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  color: #fff;
+  font:
+    italic 15px 'Times New Roman',
+    Times,
+    serif;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* ---- Layout ---- */
+
 .layout {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
   gap: 2rem;
-  min-height: 100vh;
-  padding: 1rem;
+  padding: 1.25rem 1rem 2rem;
 }
 
-/* ---- Phone ---- */
-
-.phone {
-  width: min(640px, 100%);
-  background: var(--body);
-  border-radius: 10rem 10rem 5rem 5rem;
-  border-bottom: 12px solid var(--body-dark);
-  box-shadow: 0 2px 1px 1px #000;
-  overflow: hidden;
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(372px, 100%);
 }
 
-.phone-top {
-  padding: 3rem 2rem 1rem;
-  text-align: center;
+/* ---- Windows 98-style windows ---- */
+
+.window {
+  background: var(--win-face);
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-face),
+    inset -2px -2px var(--win-shadow),
+    inset 2px 2px var(--win-light),
+    4px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
-.phone-top h1 {
-  margin: 0;
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 3px 3px 5px;
+  background: linear-gradient(90deg, var(--title-from), var(--title-to));
   color: #fff;
-  font-size: 1.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 13px;
 }
 
-.screen {
-  margin: 0 clamp(8px, 3vw, 20px);
-  border: clamp(8px, 3vw, 20px) solid var(--body);
-  box-shadow: 0 3px 1px 1px #000;
-  line-height: 0;
+.title-buttons {
+  display: flex;
+  gap: 2px;
 }
 
-/* p5 sets a fixed pixel size inline; let the canvas scale with the phone. */
-.screen canvas {
-  width: 100% !important;
-  height: auto !important;
-  image-rendering: pixelated;
-}
-
-/* ---- Keypad ---- */
-
-.keypad {
+.title-buttons i {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.75rem, 3vw, 1.75rem);
-  padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem) clamp(2rem, 6vw, 3rem);
+  place-items: center;
+  width: 16px;
+  height: 14px;
+  font:
+    bold 10px/1 Tahoma,
+    sans-serif;
+  font-style: normal;
+  color: #000;
+  background: var(--win-face);
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shadow);
 }
 
-.keypad button {
-  font: inherit;
-  font-size: clamp(1.1rem, 4.5vw, 2rem);
-  font-weight: 600;
-  color: var(--key-text);
-  background: var(--key);
-  border: 0;
-  border-radius: 3rem;
-  padding: 0.6em 0;
-  box-shadow: 0 0 20px 2px #000;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  transition:
-    box-shadow 80ms,
-    color 80ms,
-    transform 80ms;
+.window-body {
+  padding: 10px 12px 12px;
 }
 
-.keypad button:not([data-action]) {
-  cursor: default;
+.notepad {
+  margin: 4px;
+  padding: 8px 10px;
+  background: #fff;
+  font:
+    13px/1.5 'Courier New',
+    Courier,
+    monospace;
+  box-shadow:
+    inset 1px 1px var(--win-shadow),
+    inset -1px -1px var(--win-light),
+    inset 2px 2px var(--win-dark);
 }
 
-.keypad button:nth-child(3n + 1) {
-  border-radius: 0.5rem 3rem 0.5rem 3rem;
+.notepad p {
+  margin: 0 0 0.5rem;
 }
 
-.keypad button:nth-child(3n) {
-  border-radius: 3rem 0.5rem 3rem 0.5rem;
-}
-
-.keypad small {
-  font-size: 50%;
-  font-weight: 400;
-  color: var(--key-sub);
-  margin-left: 2px;
-}
-
-.keypad button.pressed,
-.keypad button[data-action]:active {
-  color: var(--accent);
-  box-shadow: 0 0 20px 2px var(--accent);
-  transform: translateY(1px);
-}
-
-.keypad button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-
-/* ---- Tips ---- */
-
-.tips {
-  max-width: 22rem;
-  font-size: 1.1rem;
-}
-
-.tips p {
+.notepad ul {
   margin: 0 0 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid #ccc;
+  padding-left: 1.2rem;
+}
+
+.notepad li {
+  margin-bottom: 0.25rem;
 }
 
 kbd {
   display: inline-block;
-  min-width: 1.6em;
+  min-width: 1.5em;
   margin: 0 1px;
-  padding: 0 0.35em;
+  padding: 0 0.3em;
   font:
-    0.85em ui-monospace,
-    monospace;
+    bold 11px Tahoma,
+    sans-serif;
   text-align: center;
-  background: #fff;
-  border: 1px solid #bbb;
-  border-bottom-width: 2px;
-  border-radius: 4px;
+  background: var(--win-face);
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shadow);
+}
+
+/* High score "hit counter" */
+
+.counter-label {
+  margin: 0 0 6px;
+}
+
+.counter {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 6px;
+  background: #000;
+  color: #ff3b30;
+  font:
+    bold 28px/1 'Courier New',
+    Courier,
+    monospace;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 6px rgba(255, 59, 48, 0.8);
+  box-shadow:
+    inset 1px 1px var(--win-shadow),
+    inset -1px -1px var(--win-light);
+}
+
+.window-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.win-button {
+  min-width: 90px;
+  padding: 5px 12px;
+  font:
+    13px Tahoma,
+    Verdana,
+    sans-serif;
+  color: #000;
+  background: var(--win-face);
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shadow),
+    inset 2px 2px var(--win-face);
+}
+
+.win-button:active {
+  box-shadow:
+    inset 1px 1px var(--win-dark),
+    inset -1px -1px var(--win-light),
+    inset 2px 2px var(--win-shadow);
+  padding: 6px 11px 4px 13px;
+}
+
+.win-button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+/* 88x31 buttons */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  padding: 0 4px;
+  font:
+    bold 8px/1.1 Verdana,
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-align: right;
+  border: 1px solid;
+  border-color: #fff #555 #555 #fff;
+}
+
+.badge b {
+  font-size: 13px;
+  text-align: left;
+}
+
+.badge-p5 {
+  background: linear-gradient(#ed225d, #a1103a);
+  color: #fff;
+}
+.badge-vite {
+  background: linear-gradient(#bd34fe, #41a7ff);
+  color: #fff;
+}
+.badge-html {
+  background: #000;
+  color: #ff9800;
+}
+.badge-any {
+  background: linear-gradient(#ffffff, #c8c8c8);
+  color: #000080;
+}
+
+/* Footer */
+
+.footer {
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.footer p {
+  margin: 0;
+  padding: 10px 1rem 14px;
+}
+
+.construction {
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, #ffd400 0 12px, #111 12px 24px);
+}
+
+/* ==========================================================================
+   Phone: a chunky early-2000s candy bar
+   All sizes are in container query units (cqw), so the phone scales as one.
+   ========================================================================== */
+
+.phone {
+  --housing: #22355e;
+  --housing-light: #3a5590;
+  --housing-dark: #121d36;
+  --key: #d6dde8;
+  --key-dark: #9aa6b9;
+  --key-text: #1c2333;
+
+  position: relative;
+  --w: min(360px, 92vw);
+  --u: calc(var(--w) / 100); /* 1% of phone width, for the phone's own box */
+  width: var(--w);
+  container-type: inline-size;
+  padding: calc(9 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u));
+  border-radius: calc(34 * var(--u)) calc(34 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u)) /
+    calc(20 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+  background:
+    radial-gradient(120% 60% at 30% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(
+      90deg,
+      var(--housing-dark),
+      var(--housing) 18%,
+      var(--housing-light) 50%,
+      var(--housing) 82%,
+      var(--housing-dark)
+    );
+  box-shadow:
+    inset 0 0 0 calc(1.2 * var(--u)) rgba(0, 0, 0, 0.25),
+    inset 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(255, 255, 255, 0.15),
+    0 calc(2 * var(--u)) 0 var(--housing-dark),
+    0 calc(4 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.earpiece {
+  width: 22cqw;
+  height: 3cqw;
+  margin: 0 auto 4cqw;
+  border-radius: 2cqw;
+  background: repeating-linear-gradient(90deg, #070b14 0 1.6cqw, transparent 1.6cqw 3.2cqw);
+  opacity: 0.8;
+}
+
+.brand {
+  margin-bottom: 3cqw;
+  text-align: center;
+  color: #e8edf5;
+  font:
+    900 7.5cqw/1 'Arial Black',
+    Arial,
+    sans-serif;
+  letter-spacing: 1.4cqw;
+  text-shadow: 0 0.3cqw 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Dark lens around the LCD, wider at the top like the real thing. */
+.bezel {
+  padding: 5cqw 5cqw 7cqw;
+  border-radius: 9cqw 9cqw 5cqw 5cqw;
+  background: linear-gradient(#1b2232, #0d121c);
+  box-shadow:
+    inset 0 0.6cqw 1cqw rgba(255, 255, 255, 0.12),
+    inset 0 -0.6cqw 1cqw rgba(0, 0, 0, 0.6),
+    0 0.5cqw 0 rgba(255, 255, 255, 0.12);
+}
+
+.lcd {
+  line-height: 0;
+  border-radius: 1.2cqw;
+  overflow: hidden;
+  /* Green backlight glow, and a little depth so the glass looks recessed. */
+  box-shadow:
+    0 0 4cqw rgba(160, 220, 90, 0.35),
+    inset 0 0 2cqw rgba(0, 0, 0, 0.4);
+}
+
+/* p5 sets a fixed pixel size inline; let the canvas scale with the phone. */
+.lcd canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* ---- Keys ---- */
+
+.keypad {
+  margin-top: 6cqw;
+}
+
+.key {
+  font: inherit;
+  color: var(--key-text);
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 60ms,
+    box-shadow 60ms,
+    filter 60ms;
+}
+
+.key:not([data-action]) {
+  cursor: default;
+}
+
+.key:focus-visible {
+  outline: 0.8cqw solid #ffd400;
+  outline-offset: 0.6cqw;
+}
+
+.key.pressed,
+.key:active {
+  transform: translateY(0.6cqw);
+  filter: brightness(0.9);
+}
+
+/* Navi key, C key and the up/down rocker */
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  align-items: center;
+  gap: 4cqw;
+  margin-bottom: 7cqw;
+}
+
+.rocker {
+  display: grid;
+  border-radius: 6cqw;
+  overflow: hidden;
+  box-shadow:
+    0 1cqw 0 var(--housing-dark),
+    0 1.5cqw 2cqw rgba(0, 0, 0, 0.4);
+  transform: rotate(-8deg);
+}
+
+.rocker .key {
+  height: 8cqw;
+  font-size: 3.4cqw;
+  background: linear-gradient(var(--key), var(--key-dark));
+}
+
+.rocker .rocker-up {
+  border-bottom: 0.4cqw solid rgba(0, 0, 0, 0.25);
+}
+
+.rocker .key.pressed,
+.rocker .key:active {
+  transform: none;
+  filter: brightness(0.85);
+}
+
+.navi {
+  height: 14cqw;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  font:
+    bold 3.6cqw/1 Arial,
+    sans-serif;
+  letter-spacing: 0.4cqw;
+  color: #eef3fb;
+  background:
+    radial-gradient(80% 60% at 50% 25%, rgba(255, 255, 255, 0.45), transparent 60%),
+    linear-gradient(#7d97c6, #4b6496);
+  box-shadow:
+    0 1.2cqw 0 var(--housing-dark),
+    0 2cqw 3cqw rgba(0, 0, 0, 0.45),
+    inset 0 -0.8cqw 1cqw rgba(0, 0, 0, 0.25);
+}
+
+.c-key {
+  justify-self: center;
+  width: 13cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  font:
+    bold 4.5cqw/1 Arial,
+    sans-serif;
+  background: linear-gradient(var(--key), var(--key-dark));
+  box-shadow:
+    0 1cqw 0 var(--housing-dark),
+    0 1.5cqw 2cqw rgba(0, 0, 0, 0.4);
+  transform: rotate(8deg);
+}
+
+/* Number keys: oval, tilted outwards, rows curving up at the edges */
+
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4.5cqw 4cqw;
+}
+
+.num {
+  height: 10.5cqw;
+  border-radius: 50%;
+  font:
+    bold 5.4cqw/1 Arial,
+    Helvetica,
+    sans-serif;
+  background:
+    radial-gradient(70% 50% at 50% 20%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(var(--key), var(--key-dark));
+  box-shadow:
+    0 1cqw 0 var(--housing-dark),
+    0 1.5cqw 2cqw rgba(0, 0, 0, 0.45),
+    inset 0 -0.6cqw 0.8cqw rgba(0, 0, 0, 0.18);
+}
+
+.num small {
+  margin-left: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: normal;
+  color: #4a5468;
+  vertical-align: 0.4cqw;
+}
+
+.num:nth-child(3n + 1) {
+  transform: translateY(-1.5cqw) rotate(-9deg);
+}
+.num:nth-child(3n) {
+  transform: translateY(-1.5cqw) rotate(9deg);
+}
+.num:nth-child(3n + 1).pressed,
+.num:nth-child(3n + 1):active {
+  transform: translateY(-0.9cqw) rotate(-9deg);
+}
+.num:nth-child(3n).pressed,
+.num:nth-child(3n):active {
+  transform: translateY(-0.9cqw) rotate(9deg);
+}
+
+/* Game keys are a touch brighter, so it's clear which ones do something. */
+.num[data-action] {
+  background:
+    radial-gradient(70% 50% at 50% 20%, rgba(255, 255, 255, 0.85), transparent 70%),
+    linear-gradient(#eef2f8, #aeb9cb);
+}
+
+.mic {
+  width: 3cqw;
+  height: 3cqw;
+  margin: 6cqw auto 0;
+  border-radius: 50%;
+  background: #070b14;
+  box-shadow: 0 0.3cqw 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================================================
+   Small screens and motion preferences
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .layout {
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker p {
+    animation: none;
+    padding-left: 1rem;
+  }
+}
+
+/* Keep key names like "2 4 6 8" on one line. */
+.notepad li b {
+  white-space: nowrap;
 }

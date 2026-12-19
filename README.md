@@ -4,22 +4,34 @@
 
 **▶ Play it: [lucaspinheirogit.github.io/snake-game](https://lucaspinheirogit.github.io/snake-game/)**
 
-![The snake game on a retro phone: a green screen with the snake, food and score above a numeric keypad](docs/screenshot.png)
+![The game page: a dark blue candy-bar phone with a green pixel LCD showing the snake, next to Windows 98-style readme and high score windows on a teal background](docs/screenshot.png)
 
-A retro snake game played on a classic candy-bar phone, built with [p5.js](https://p5js.org).
+Snake on an old-school candy-bar phone, in a homepage straight out of 1999. Built with
+[p5.js](https://p5js.org).
 
-Eat the red food to grow and score. The snake slowly fades as it gets hungry: if it goes too long
-without eating, it starves. Fill the whole screen to beat the game.
+Eat the dots to grow and score. The **battery** in the top corner of the screen drains as the snake
+gets hungry and refills when it eats: if it runs out, the snake starves. Fill the whole screen to
+win.
 
 ## Controls
 
-| Action         | Keyboard                     | Phone keypad        |
-| -------------- | ---------------------------- | ------------------- |
-| Move           | `W` `A` `S` `D` / arrow keys | `2` `4` `6` `8`     |
-| Pause / resume | `Space`                      | `5`                 |
-| Restart        | `R`                          | `5` after game over |
+| Action                     | Keyboard                     | Phone                  |
+| -------------------------- | ---------------------------- | ---------------------- |
+| Move                       | arrow keys / `W` `A` `S` `D` | `2` `4` `6` `8`, ▲ / ▼ |
+| Start / pause / play again | `Space` / `Enter`            | `5` or **Navi**        |
+| Restart                    | `R`                          | **C**                  |
+| Sound on / off             | `M`                          | `#`                    |
 
-Your best score is saved in the browser.
+A direction key also starts the game. Your high score and sound setting are saved in the browser.
+
+## What's on the page
+
+- **The phone**: a pixel-perfect 96 × 64 dot-matrix LCD with a green backlight, status bar (score,
+  sound, battery) and title screen; a Navi key, C key, up/down rocker and tilted oval number keys.
+  Keys click and the game beeps (square-wave, like the real thing), and phones vibrate on game over.
+- **The homepage around it**: scrolling ticker, WordArt title, Windows 98-style `readme.txt` and
+  `hiscore.exe` windows with a red LED high-score counter, 88 × 31 badges and an "under
+  construction" footer. The ticker stops if you prefer reduced motion.
 
 ## Getting started
 
@@ -48,12 +60,15 @@ sub-path and on any other static host too.
 
 ```
 index.html        page markup: phone, screen and keypad
-src/main.js       entry point: wires game, input, rendering and high score
-src/game.js       pure game logic (no p5, no DOM), fully unit-tested
-src/input.js      keyboard + on-screen keypad → game actions
-src/render.js     p5 sketch that steps and draws the game
+src/main.js       entry point: wires game, input, rendering, sound, high score
+src/game.js       pure game logic (no p5, no DOM), unit-tested
+src/lcd.js        96 x 64 monochrome framebuffer and 3x5 pixel font
+src/screens.js    title, status bar, playfield and dialogs drawn onto the LCD
+src/render.js     p5 sketch: steps the game, paints LCD dots on the canvas
+src/input.js      keyboard + on-screen keys → game actions
+src/sound.js      Web Audio beeps
 src/p5.js         slim p5 build with just the modules we use
-src/style.css     phone styling
+src/style.css     the phone and the retro page
 tests/            Vitest unit tests
 public/           static files copied as-is (favicon)
 docs/             architecture notes, code review, screenshot

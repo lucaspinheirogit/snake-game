@@ -39,8 +39,29 @@ Review of the original version (commit `4341115`) and what the rewrite did about
   The game is now published to GitHub Pages by a GitHub Actions workflow that also runs the tests
   and build on every pull request.
 
-## Not changed on purpose
+## Not changed on purpose (in 2.0)
 
 - The look: phone shell, green screen, 20 px cells, 12 ticks per second and the hunger mechanic
-  (the snake fades while hungry) all match the original.
+  (the snake fades while hungry) all matched the original. 2.1 below then redesigned the look.
 - The single-cell snake may still turn around in place, as before.
+
+## 2.1: retro redesign
+
+- **Phone**: redrawn as a chunky early-2000s candy bar: dark blue housing, earpiece, lens-shaped
+  bezel, Navi key, C key, up/down rocker and a 4 × 3 pad of tilted oval keys (adds `*`, `0`, `#`).
+- **Screen**: a real 96 × 64 dot-matrix LCD (framebuffer + 3 × 5 pixel font) with a green
+  backlight, visible unlit dots, a status bar and pixel dialogs, instead of smooth canvas shapes
+  and system-font text.
+- **UX**:
+  - A title screen: the game no longer starts, and starts starving, the moment the page loads.
+  - Hunger is shown as a draining **battery** instead of a slowly fading snake; it blinks when low
+    and the snake flickers just before starving.
+  - Sound effects and key clicks (toggle with `M` / `#` / the page button, remembered), and a
+    vibration on game over on phones.
+  - One key (Space, Enter, 5, Navi) for start, pause, resume and play again; `C` restarts.
+  - "New game" and "Sound" buttons on the page; Space/Enter still click a focused page button.
+- **Gameplay**: the board is now 23 × 13 cells (to fit the LCD), the snake starts 3 cells long, and
+  the game runs at 10 ticks per second.
+- **Page**: a late-90s homepage around the phone (ticker, WordArt, Windows 98 windows, LED high
+  score counter, 88 × 31 badges, "under construction" footer), with no images or web fonts.
+- **Tests**: 24 (was 14), including the LCD font and screen layout.
