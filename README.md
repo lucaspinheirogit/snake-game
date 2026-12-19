@@ -1,5 +1,11 @@
 # Snake Game
 
+[![Test and deploy](https://github.com/lucaspinheirogit/snake-game/actions/workflows/deploy.yml/badge.svg)](https://github.com/lucaspinheirogit/snake-game/actions/workflows/deploy.yml)
+
+**▶ Play it: [lucaspinheirogit.github.io/snake-game](https://lucaspinheirogit.github.io/snake-game/)**
+
+![The snake game on a retro phone: a green screen with the snake, food and score above a numeric keypad](docs/screenshot.png)
+
 A retro snake game played on a classic candy-bar phone, built with [p5.js](https://p5js.org).
 
 Eat the red food to grow and score. The snake slowly fades as it gets hungry: if it goes too long
@@ -27,8 +33,16 @@ npm run build    # production build in dist/
 npm run preview  # serve the production build locally
 ```
 
-`dist/` is a plain static site, so you can host it anywhere: GitHub Pages, Netlify, Vercel, etc.
-Asset paths are relative, so it also works from a sub-path.
+## Deployment
+
+Every push to `master` is tested, built and published to
+[GitHub Pages](https://lucaspinheirogit.github.io/snake-game/) by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Pull requests run the same tests and
+build, without deploying. You can also redeploy by hand from the **Actions** tab
+(**Test and deploy → Run workflow**).
+
+`dist/` is a plain static site with relative asset paths, so it works from the `/snake-game/`
+sub-path and on any other static host too.
 
 ## Project layout
 
@@ -41,7 +55,9 @@ src/render.js     p5 sketch that steps and draws the game
 src/p5.js         slim p5 build with just the modules we use
 src/style.css     phone styling
 tests/            Vitest unit tests
-docs/             architecture notes and code review
+public/           static files copied as-is (favicon)
+docs/             architecture notes, code review, screenshot
+.github/          CI and GitHub Pages deployment
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together and
