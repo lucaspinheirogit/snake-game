@@ -1,12 +1,55 @@
 import { describe, expect, it } from 'vitest'
-import { createGame, placeFood, restart, step, togglePause, turn } from '../src/game.js'
+import {
+  DEFAULTS,
+  createGame,
+  placeFood,
+  restart,
+  start,
+  step,
+  togglePause,
+  turn,
+} from '../src/game.js'
 import { handleAction } from '../src/input.js'
 
-/** Game with food parked out of the way unless a test moves it. */
+/**
+ * A running game with a one-cell snake at (1, 1) heading right and the food
+ * parked out of the way, unless a test overrides it.
+ */
 const setup = (overrides = {}) => {
-  const game = createGame({ random: () => 0.999, ...overrides })
+  const game = createGame({ random: () => 0.999, status: 'playing', startLength: 1, ...overrides })
+  game.snake = [{ x: 1, y: 1 }]
+  game.food = placeFood(game)
   return game
 }
+
+describe('new game', () => {
+  it('waits on the title screen until started', () => {
+    const game = createGame()
+    expect(game.status).toBe('ready')
+    const before = structuredClone(game.snake)
+    step(game)
+    expect(game.snake).toEqual(before)
+    start(game)
+    expect(game.status).toBe('playing')
+  })
+
+  it('starts with a 3-cell snake in the middle row, heading right', () => {
+    const game = createGame()
+    const y = Math.floor(DEFAULTS.rows / 2)
+    expect(game.snake).toEqual([
+      { x: 3, y },
+      { x: 2, y },
+      { x: 1, y },
+    ])
+    expect(game.direction).toEqual({ x: 1, y: 0 })
+  })
+
+  it('a direction key starts the game from the title screen', () => {
+    const game = createGame()
+    expect(turn(game, 'up')).toBe(true)
+    expect(game.status).toBe('playing')
+  })
+})
 
 describe('movement', () => {
   it('moves one cell per tick in the current direction', () => {
@@ -138,24 +181,37 @@ describe('game flow', () => {
     expect(game.snake[0]).toEqual({ x: 1, y: 1 })
   })
 
-  it('restart resets everything', () => {
-    const game = setup()
+  it('restart resets everything and plays right away', () => {
+    const game = createGame({ status: 'playing' })
     game.score = 300
     game.snake.push({ x: 0, y: 1 })
     game.status = 'over'
     restart(game)
     expect(game).toMatchObject({ score: 0, status: 'playing', life: game.config.maxLife })
-    expect(game.snake).toHaveLength(1)
+    expect(game.snake).toHaveLength(DEFAULTS.startLength)
   })
+})
 
-  it('the middle key pauses during play and restarts after game over', () => {
-    const game = setup()
-    handleAction(game, 'pause')
+describe('select key (5 / Navi / Space)', () => {
+  it('starts, pauses, resumes and plays again', () => {
+    const game = createGame()
+    handleAction(game, 'select')
+    expect(game.status).toBe('playing')
+    handleAction(game, 'select')
     expect(game.status).toBe('paused')
+    handleAction(game, 'select')
+    expect(game.status).toBe('playing')
+
     game.status = 'over'
     game.score = 100
-    handleAction(game, 'pause')
+    handleAction(game, 'select')
     expect(game.status).toBe('playing')
     expect(game.score).toBe(0)
+  })
+
+  it('reports actions the game does not handle', () => {
+    const game = createGame()
+    expect(handleAction(game, 'sound')).toBe(false)
+    expect(handleAction(game, 'up')).toBe(true)
   })
 })

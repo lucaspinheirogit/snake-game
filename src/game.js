@@ -12,11 +12,13 @@ export const DIRECTIONS = Object.freeze({
   right: Object.freeze({ x: 1, y: 0 }),
 })
 
-/** @typedef {'playing' | 'paused' | 'over' | 'won'} Status */
+/** @typedef {'ready' | 'playing' | 'paused' | 'over' | 'won'} Status */
 
 export const DEFAULTS = Object.freeze({
-  cols: 30,
-  rows: 22,
+  // Sized to fit the 96 x 64 pixel LCD with 4-pixel cells.
+  cols: 23,
+  rows: 13,
+  startLength: 3,
   /** Ticks the snake survives without eating. */
   maxLife: 100,
   pointsPerFood: 50,
@@ -25,31 +27,40 @@ export const DEFAULTS = Object.freeze({
 })
 
 /**
- * Create a new game state.
- * @param {Partial<typeof DEFAULTS> & { random?: () => number }} [options]
+ * Create a new game state. It starts on the title screen (`'ready'`) unless
+ * `status` says otherwise.
+ * @param {Partial<typeof DEFAULTS> & { random?: () => number, status?: Status }} [options]
  */
 export function createGame(options = {}) {
-  const config = { ...DEFAULTS, ...options }
-  const random = options.random ?? Math.random
+  const { random = Math.random, status = 'ready', ...rest } = options
+  const config = { ...DEFAULTS, ...rest }
+  const y = Math.floor(config.rows / 2)
   const game = {
     config,
     random,
-    snake: [{ x: 1, y: 1 }],
+    // Head first, lying horizontally and heading right.
+    snake: Array.from({ length: config.startLength }, (_, i) => ({ x: config.startLength - i, y })),
     direction: DIRECTIONS.right,
     queue: [],
     food: null,
     life: config.maxLife,
     score: 0,
     /** @type {Status} */
-    status: 'playing',
+    status,
   }
   game.food = placeFood(game)
   return game
 }
 
-/** Reset a game in place, keeping its config. */
+/** Reset a game in place, keeping its config, and start playing right away. */
 export function restart(game) {
-  Object.assign(game, createGame({ ...game.config, random: game.random }))
+  Object.assign(game, createGame({ ...game.config, random: game.random, status: 'playing' }))
+  return game
+}
+
+/** Leave the title screen. */
+export function start(game) {
+  if (game.status === 'ready') game.status = 'playing'
   return game
 }
 
@@ -71,7 +82,9 @@ const sameCell = (a, b) => a.x === b.x && a.y === b.y
  */
 export function turn(game, name) {
   const next = DIRECTIONS[name]
-  if (!next || game.status !== 'playing') return false
+  if (!next) return false
+  start(game) // a direction key also starts the game from the title screen
+  if (game.status !== 'playing') return false
   if (game.queue.length >= game.config.inputBufferSize) return false
 
   const last = game.queue.at(-1) ?? game.direction

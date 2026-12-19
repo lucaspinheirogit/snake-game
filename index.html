@@ -3,54 +3,197 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A retro snake game in a classic phone, built with p5.js." />
+    <meta
+      name="description"
+      content="Snake on an old-school candy-bar phone, right in your browser. Built with p5.js."
+    />
+    <meta name="theme-color" content="#008080" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Snake Game by Lucas Pinheiro</title>
   </head>
 
   <body>
+    <div class="ticker" aria-hidden="true">
+      <p>
+        ★ Welcome to my Snake page! ★ Eat the dots, don't bite your tail ★ Watch your battery ★
+        Thanks for visiting ★ Come back soon! ★
+      </p>
+    </div>
+
+    <header class="masthead">
+      <h1 class="wordart">Snake!</h1>
+      <p class="tagline">~ the classic phone game, now on the World Wide Web ~</p>
+    </header>
+
     <main class="layout">
       <section class="phone" aria-label="Snake game">
-        <header class="phone-top">
-          <h1>Nokia</h1>
-        </header>
+        <div class="earpiece" aria-hidden="true"></div>
+        <div class="brand" aria-hidden="true">NOKIA</div>
 
-        <div id="screen" class="screen"></div>
+        <div class="bezel">
+          <div id="screen" class="lcd"></div>
+        </div>
 
         <div id="keypad" class="keypad">
-          <button type="button" data-key="1" tabindex="-1">1<small>o_o</small></button>
-          <button type="button" data-key="2" data-action="up" aria-label="Up">
-            2<small>abc</small>
-          </button>
-          <button type="button" data-key="3" tabindex="-1">3<small>def</small></button>
-          <button type="button" data-key="4" data-action="left" aria-label="Left">
-            4<small>ghi</small>
-          </button>
-          <button type="button" data-key="5" data-action="pause" aria-label="Pause / play again">
-            5<small>jkl</small>
-          </button>
-          <button type="button" data-key="6" data-action="right" aria-label="Right">
-            6<small>mno</small>
-          </button>
-          <button type="button" data-key="7" tabindex="-1">7<small>pqrs</small></button>
-          <button type="button" data-key="8" data-action="down" aria-label="Down">
-            8<small>tuv</small>
-          </button>
-          <button type="button" data-key="9" tabindex="-1">9<small>wxyz</small></button>
+          <div class="controls">
+            <div class="rocker">
+              <button
+                type="button"
+                class="key rocker-up"
+                data-key="up"
+                data-action="up"
+                aria-label="Up"
+              >
+                <span aria-hidden="true">▲</span>
+              </button>
+              <button
+                type="button"
+                class="key rocker-down"
+                data-key="down"
+                data-action="down"
+                aria-label="Down"
+              >
+                <span aria-hidden="true">▼</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="key navi"
+              data-key="navi"
+              data-action="select"
+              aria-label="Start / pause"
+            >
+              <span aria-hidden="true">Navi</span>
+            </button>
+            <button
+              type="button"
+              class="key c-key"
+              data-key="c"
+              data-action="restart"
+              aria-label="Restart"
+            >
+              C
+            </button>
+          </div>
+
+          <div class="numpad">
+            <button type="button" class="key num" data-key="1" tabindex="-1">
+              1<small>o_o</small>
+            </button>
+            <button type="button" class="key num" data-key="2" data-action="up" aria-label="Up">
+              2<small>abc</small>
+            </button>
+            <button type="button" class="key num" data-key="3" tabindex="-1">
+              3<small>def</small>
+            </button>
+            <button type="button" class="key num" data-key="4" data-action="left" aria-label="Left">
+              4<small>ghi</small>
+            </button>
+            <button
+              type="button"
+              class="key num"
+              data-key="5"
+              data-action="select"
+              aria-label="Start / pause"
+            >
+              5<small>jkl</small>
+            </button>
+            <button
+              type="button"
+              class="key num"
+              data-key="6"
+              data-action="right"
+              aria-label="Right"
+            >
+              6<small>mno</small>
+            </button>
+            <button type="button" class="key num" data-key="7" tabindex="-1">
+              7<small>pqrs</small>
+            </button>
+            <button type="button" class="key num" data-key="8" data-action="down" aria-label="Down">
+              8<small>tuv</small>
+            </button>
+            <button type="button" class="key num" data-key="9" tabindex="-1">
+              9<small>wxyz</small>
+            </button>
+            <button type="button" class="key num" data-key="*" tabindex="-1">
+              *<small>+</small>
+            </button>
+            <button type="button" class="key num" data-key="0" tabindex="-1">
+              0<small>␣</small>
+            </button>
+            <button
+              type="button"
+              class="key num"
+              data-key="#"
+              data-action="sound"
+              aria-label="Sound on / off"
+            >
+              #<small>♪</small>
+            </button>
+          </div>
         </div>
+
+        <div class="mic" aria-hidden="true"></div>
       </section>
 
-      <aside class="tips">
-        <p>
-          Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, the arrow keys, or
-          <b>2 4 6 8</b>.
-        </p>
-        <p><kbd>Space</kbd> or <b>5</b> pauses.</p>
-        <p><kbd>R</kbd> restarts.</p>
-        <p>Eat before you fade away.</p>
-        <p>High score: <b id="high-score">0</b></p>
-      </aside>
+      <div class="sidebar">
+        <section class="window" aria-labelledby="readme-title">
+          <div class="title-bar">
+            <span id="readme-title">📄 readme.txt - Notepad</span>
+            <span class="title-buttons" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="window-body notepad">
+            <p><b>HOW TO PLAY</b></p>
+            <ul>
+              <li>
+                Move: <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd>, <kbd>W</kbd><kbd>A</kbd
+                ><kbd>S</kbd><kbd>D</kbd> or keys <b>2 4 6 8</b>
+              </li>
+              <li>Start / pause: <kbd>Space</kbd>, <kbd>Enter</kbd>, <b>5</b> or <b>Navi</b></li>
+              <li>Restart: <kbd>R</kbd> or <b>C</b></li>
+              <li>Sound on/off: <kbd>M</kbd> or <b>#</b></li>
+            </ul>
+            <p>
+              Eat the dots to grow. Your <b>battery</b> drains as you get hungry, so keep eating!
+              Fill the whole screen to win.
+            </p>
+          </div>
+        </section>
+
+        <section class="window" aria-labelledby="hiscore-title">
+          <div class="title-bar">
+            <span id="hiscore-title">🏆 hiscore.exe</span>
+            <span class="title-buttons" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="window-body">
+            <p class="counter-label">Your high score:</p>
+            <p class="counter" id="high-score" aria-live="polite">000000</p>
+            <div class="window-buttons">
+              <button type="button" class="win-button" id="new-game">New game</button>
+              <button type="button" class="win-button" id="sound-toggle" aria-pressed="true">
+                Sound: On
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="badges" aria-label="Badges">
+          <span class="badge badge-p5"><b>p5.js</b>POWERED</span>
+          <span class="badge badge-vite"><b>VITE</b>BUILT WITH</span>
+          <span class="badge badge-html"><b>HTML</b>NOW WITH CSS</span>
+          <span class="badge badge-any"><b>ANY</b>BROWSER</span>
+        </div>
+      </div>
     </main>
+
+    <footer class="footer">
+      <div class="construction" aria-hidden="true"></div>
+      <p>
+        Made by Lucas Pinheiro · Best viewed in any browser, at any resolution ·
+        <a href="https://github.com/lucaspinheirogit/snake-game">View source on GitHub</a>
+      </p>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>
